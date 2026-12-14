@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalQuote — Instant Price Calculator & SMS Lead Widget Builder for Service Websites</title>
+  <meta name="description" content="Build an embeddable 10-second instant price calculator + SMS booking widget for Wix, WordPress, Squarespace, or HTML sites with zero monthly Elfsight fees." />
+  <link rel="canonical" href="https://ezo321.github.io/localquote/" />
+  <meta property="og:title" content="LocalQuote — Instant Price Calculator Widget Builder (Zero Monthly Fees)" />
+  <meta property="og:description" content="Design a mobile instant-quote SMS calculator for house cleaning, pressure washing, moving, auto detailing, or HVAC in 60 seconds." />
+  <meta property="og:image" content="https://ezo321.github.io/assets/youtube-banner.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LocalQuote Instant Price Widget Builder",
+    "url": "https://ezo321.github.io/localquote/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg: #060b14; --panel: #10192d; --card: #17233f; --border: #283b66; --text: #f8fafc; --muted: #94a3b8; --emerald: #10b981; --amber: #f59e0b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px 18px 60px; line-height: 1.55; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+    .logo { font-size: 21px; font-weight: 900; }
+    .logo span { color: var(--amber); }
+    .btn { background: var(--emerald); color: #03140c; border: none; padding: 10px 16px; border-radius: 9px; font-weight: 800; font-size: 13.5px; cursor: pointer; text-decoration: none; }
+    .btn-amber { background: var(--amber); color: #160f02; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; background: #080e1c; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 9px; font-size: 13.5px; margin-bottom: 11px; }
+    .preview-card { background: #111827; border: 2px solid var(--amber); border-radius: 16px; padding: 24px; max-width: 420px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">⚡ Local<span>Quote</span> <span style="font-size:12px;color:var(--muted);font-weight:500;">No-Monthly-Fee Price Calculator Widget Builder</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="exportSnippet()">📋 Unlock Copy-Paste HTML Embed ($19 One-Time)</button>
+        <button class="btn" onclick="openCheckout('local-site-150')">🏢 Done-For-You Full Website ($150)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2 style="font-size:18px;margin-bottom:10px;">1. Customize Your Instant-Quote Widget</h2>
+        <label>Industry Preset</label>
+        <select id="presetSel" onchange="loadPreset()">
+          <option value="cleaning">🧼 Residential House Cleaning</option>
+          <option value="pressure">💦 Pressure Washing & Driveway Softwash</option>
+          <option value="detailing">🚘 Mobile Auto Detailing</option>
+          <option value="junk">🚛 Junk Removal & Hauling</option>
+        </select>
+        <label>Your Business Name</label>
+        <input id="wBiz" value="Sparkle Home Cleaning" oninput="renderWidget()" />
+        <label>Your SMS Booking Phone Number</label>
+        <input id="wPhone" value="(555) 018-4420" oninput="renderWidget()" />
+        <label>Service Packages (`Name | Price` — one per line)</label>
+        <textarea id="wPkgs" rows="4" oninput="renderWidget()">Standard Maintenance Clean | 135
+Deep Move-In / Move-Out Clean | 245
+Post-Renovation Scrub | 320</textarea>
+        <label>Size Multipliers (`Label | +Extra $` — one per line)</label>
+        <textarea id="wSizes" rows="3" oninput="renderWidget()">1–2 Bedrooms | 0
+3 Bedrooms (+$40) | 40
+4+ Bedrooms (+$85) | 85</textarea>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:18px;margin-bottom:14px;text-align:center;">2. Live Interactive Customer Widget Preview</h2>
+        <div class="preview-card" id="liveWidgetBox"></div>
+        <div style="margin-top:16px;text-align:center;">
+          <button class="btn btn-amber" style="width:100%;max-width:420px;padding:13px;" onclick="exportSnippet()">⚡ Get Embed Code for WordPress / Wix / Squarespace →</button>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;">Stop paying $19/month forever to widget SaaS apps — unlock unlimited self-hosted embeds with a single Pro Key.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://ezo321.github.io/pay.js"></script>
+  <script>
+    const PRESETS = {
+      cleaning: {
+        biz: "Sparkle Home Cleaning",
+        pkgs: "Standard Maintenance Clean | 135\nDeep Move-In / Move-Out Clean | 245\nPost-Renovation Scrub | 320",
+        sizes: "1–2 Bedrooms | 0\n3 Bedrooms (+$40) | 40\n4+ Bedrooms (+$85) | 85"
+      },
+      pressure: {
+        biz: "HydroBlast Exterior Wash",
+        pkgs: "2-Car Driveway & Sidewalk Wash | 149\nFull House Softwash + Driveway | 299\nRoof Softwash + Gutter Brightening | 389",
+        sizes: "Single-Story Home | 0\nTwo-Story Home (+$65) | 65\nLarge Estate / Corner Lot (+$120) | 120"
+      },
+      detailing: {
+        biz: "Apex Mobile Detailing",
+        pkgs: "Interior Steam & Shampoo | 149\nFull Inside + Out Showroom Detail | 199\n1-Step Polish + Ceramic Sealant | 449",
+        sizes: "Coupe / Sedan | 0\nMid-Size SUV (+$35) | 35\nFull-Size Truck / 3-Row (+$65) | 65"
+      },
+      junk: {
+        biz: "RapidHaul Junk Removal",
+        pkgs: "Single Couch / Appliance Curbside | 95\nHalf-Truck Garage Cleanout | 240\nFull 16-Yard Dump Truck Load | 450",
+        sizes: "Ground Floor / Driveway | 0\nUpstairs / Basement Carry (+$45) | 45"
+      }
+    };
+
+    function loadPreset() {
+      const p = PRESETS[document.getElementById("presetSel").value];
+      document.getElementById("wBiz").value = p.biz;
+      document.getElementById("wPkgs").value = p.pkgs;
+      document.getElementById("wSizes").value = p.sizes;
+      renderWidget();
+    }
+
+    function parseLines(raw) {
+      return raw.split("\n").map(l => l.trim()).filter(Boolean).map(l => {
+        const parts = l.split("|").map(x => x.trim());
+        return { label: parts[0] || "Option", val: parseFloat(parts[1] || "0") || 0 };
+      });
+    }
+
+    function renderWidget() {
+      const biz = document.getElementById("wBiz").value;
+      const phone = document.getElementById("wPhone").value;
+      const digits = phone.replace(/[^0-9+]/g, "") || "5550184420";
+      const pkgs = parseLines(document.getElementById("wPkgs").value);
+      const sizes = parseLines(document.getElementById("wSizes").value);
+
+      const box = document.getElementById("liveWidgetBox");
+      box.innerHTML = `
+        <div style="font-size:11px;font-weight:800;color:#f59e0b;text-transform:uppercase;margin-bottom:4px;">⚡ 10-Second Instant Quote</div>
+        <h3 style="font-size:18px;margin-bottom:12px;">${biz}</h3>
+        <label>1. Choose Service</label>
+        <select id="pvPkg">${pkgs.map(x => `<option value="${x.val}">${x.label} ($${x.val})</option>`).join("")}</select>
+        <label>2. Property / Vehicle Size</label>
+        <select id="pvSize">${sizes.map(x => `<option value="${x.val}">${x.label}</option>`).join("")}</select>
+        <div style="background:#090e1a;border:1px solid #283b66;border-radius:11px;padding:12px;text-align:center;margin-bottom:12px;">
+          <div style="font-size:11.5px;color:#94a3b8;">Estimated Price</div>
+          <div id="pvTotal" style="font-size:28px;font-weight:900;color:#10b981;">$0</div>
+        </div>
+        <a id="pvSms" class="btn btn-amber" style="display:block;text-align:center;width:100%;padding:12px;">📲 Text Us This Quote to Book →</a>
+      `;
+
+      const recalc = () => {
+        const tot = (parseFloat(document.getElementById("pvPkg").value) || 0) + (parseFloat(document.getElementById("pvSize").value) || 0);
+        document.getElementById("pvTotal").textContent = `$${tot}`;
+        const msg = `Hi ${biz}! My instant online quote came out to ~$${tot}. Do you have availability this week?`;
+        document.getElementById("pvSms").href = `sms:${digits}?body=${encodeURIComponent(msg)}`;
+      };
+      document.getElementById("pvPkg").addEventListener("change", recalc);
+      document.getElementById("pvSize").addEventListener("change", recalc);
+      recalc();
+    }
+
+    function exportSnippet() {
+      if (localStorage.getItem("ch_pro_key")) {
+        const html = `<div style="max-width:420px;margin:auto;padding:20px;background:#111827;color:#fff;border-radius:14px;font-family:sans-serif;">` + document.getElementById("liveWidgetBox").innerHTML + `</div>`;
+        navigator.clipboard.writeText(html);
+        alert("Copied clean self-hosted HTML embed snippet to clipboard!");
+        return;
+      }
+      window.openCheckout("cliphook-pro-19", "LocalQuote Unlimited HTML Embeds");
+    }
+
+    renderWidget();
+  </script>
+</body>
+</html>
